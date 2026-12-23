@@ -10,7 +10,7 @@ use std::{
 use crate::{
   config::mod_index::{ModMeta, ModsIndex},
   debug,
-  mod_source::{ModSource, modrinth::api::get_version_from_hash},
+  mod_source::{ModSource, modrinth::version::hash::get_version_from_hash},
   tui::dialogs::mod_source::preferred_mod_source,
 };
 

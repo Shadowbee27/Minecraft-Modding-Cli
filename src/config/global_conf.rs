@@ -8,8 +8,11 @@ use std::{
   path::PathBuf,
 };
 
-use crate::common::java_manager::{
-  eight::Java8, seventeen::Java17, twenty_five::Java25, twenty_one::Java21,
+use crate::{
+  common::java_manager::{
+    eight::Java8, seventeen::Java17, twenty_five::Java25, twenty_one::Java21,
+  },
+  config::mod_index::ReleaseType,
 };
 
 const CONFIG_PATH: &str = "mcmc/mcmc-config.toml";
@@ -18,6 +21,12 @@ const CONFIG_PATH: &str = "mcmc/mcmc-config.toml";
 pub struct Config {
   pub java_settings: JavaConfig,
   pub directories: DirsConfig,
+  pub mods: ModConfig,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Deserialize, Serialize)]
+pub struct ModConfig {
+  pub release_channel: ReleaseType,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Deserialize, Serialize)]
@@ -45,6 +54,9 @@ impl Default for Config {
         default_25: Java25::default(),
       },
       directories: DirsConfig {},
+      mods: ModConfig {
+        release_channel: ReleaseType::default(),
+      },
     }
   }
 }

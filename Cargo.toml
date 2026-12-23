@@ -12,29 +12,29 @@ edition = "2024"
 global-min-publish-age = "1 day"
 
 [dependencies]
-clap = { version = "4.6.9", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 color-eyre = "0.6.5"
 colorful = "0.3.2"
-error-chain = "0.12.4"
+# error-chain = "0.12.4"
 futures-util = "0.3.34"
-futures = "0.3.34"
+# futures = "0.3.34"
 indicatif = "0.18.6"
 inquire = { version = "0.9.5", features = ["crossterm"] }
-inquire-derive = "0.9.5"
-quick-xml = { version = "0.42.0", features = ["serialize"] }
+# inquire-derive = "0.9.5"
+quick-xml = { version = "0.43.0", features = ["serialize"] }
 ratatui = { version = "0.30.2", features = ["crossterm"] }
 rayon = "1.12.0"
 regex = "1.13.2"
 reqwest = { version = "0.13.5", features = ["blocking", "stream", "json"] }
 semver = { version = "1.0.28", features = ["serde"] }
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = [ "derive" ] }
 strum = "0.28.0"
-tokio = { version = "1.54.1", features = ["full"] }
-toml = "1.2.2"
-walkdir = "2.5.1"
-sha2 = "0.11.1"
+tokio = { version = "1.55.0", features = ["full"] }
+toml = "1.2.3"
+walkdir = "3.1.1"
+sha2 = "0.11.3"
 hex = "0.4.3"
-serde_json = "1.0.154"
+serde_json = "1.0.157"
 date-rs = "1.6.2"
 dirs = "7.0.0"
 crossterm = "0.29.0"
@@ -42,7 +42,7 @@ clap_complete = "4.6.12"
 better-panic = "0.3.0"
 
 [target.'cfg(windows)'.dependencies]
-windows-registry = "0.100.0"
+windows-registry = "0.101.0"
 
 [profile.release]
 opt-level = 3            # Use slightly better optimizations.

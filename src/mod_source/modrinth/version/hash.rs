@@ -1,43 +1,14 @@
 use color_eyre::Result;
 use reqwest::{StatusCode, blocking::Client};
-use serde::{Deserialize, Serialize};
 use std::fmt;
 
+use super::super::structs::VersionFile;
 use crate::{
   config::mod_index::{ModMeta, ModSource::MODRINTH},
   mod_source::modrinth::MODRINTH_API_URL,
 };
 
 const API_EXT: &str = "v2/version_file/";
-
-#[derive(Debug, Clone, Deserialize)]
-struct VersionFile {
-  game_versions: Vec<String>,
-  loaders: Vec<String>,
-
-  #[serde(rename(deserialize = "id"))]
-  version_id: String,
-
-  project_id: String,
-  dependencies: Vec<Deps>,
-}
-
-#[derive(Debug, Clone, Deserialize, Serialize)]
-pub struct Deps {
-  pub version_id: Option<String>,
-  pub project_id: Option<String>,
-  pub file_name: Option<String>,
-  pub dependency_type: DepsType,
-}
-
-#[allow(non_camel_case_types)]
-#[derive(Debug, Clone, Copy, Deserialize, Serialize, PartialEq, Eq, PartialOrd, Ord)]
-pub enum DepsType {
-  required,
-  optional,
-  incompatible,
-  embedded,
-}
 
 pub fn get_version_from_hash<T: fmt::Display>(hash: T, mod_meta: &mut ModMeta) -> Result<()> {
   let url = format!(

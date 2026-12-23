@@ -87,6 +87,7 @@ pub fn create_new_server(mut args: CreateNewArgs) -> Result<()> {
     jar_file: PathBuf::new(),
     ram: Ram::default(),
     java_install: None,
+    release_channel: None,
   };
 
   project_config

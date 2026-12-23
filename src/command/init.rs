@@ -101,6 +101,7 @@ pub fn init_dir(args: InitArgs) -> Result<()> {
     jar_file: PathBuf::from(jar_file.clone()),
     ram: Ram::default(),
     java_install: None,
+    release_channel: None,
   };
   fs::create_dir_all(dir.join(".mcmc/"))?;
   pconf.save(&Some(dir.clone()))?;

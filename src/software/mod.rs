@@ -87,7 +87,7 @@ impl std::fmt::Display for SupportedVersion {
   }
 }
 
-#[derive(Debug, Clone, Deserialize, Serialize)]
+#[derive(Clone, Debug, Hash, Deserialize, Serialize)]
 pub struct McVersion(pub String);
 
 impl PartialEq for McVersion {

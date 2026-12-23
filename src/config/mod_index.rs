@@ -7,7 +7,7 @@ use std::{
   path::PathBuf,
 };
 
-use crate::mod_source::modrinth::api::Deps;
+use crate::mod_source::{modrinth::structs::Deps, shared::LatestVersionRequestBody};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ModsIndex {
@@ -27,6 +27,29 @@ pub struct ModMeta {
   pub mc_versions: Vec<String>,
   #[serde(default)]
   pub deps: Vec<Deps>,
+  pub release_type: Option<ReleaseType>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Deserialize, Serialize, Default)]
+pub enum ReleaseType {
+  #[serde(rename(deserialize = "release", serialize = "release"))]
+  RELEASE,
+  #[serde(rename(deserialize = "beta", serialize = "beta"))]
+  #[default]
+  BETA,
+  #[serde(rename(deserialize = "alpha", serialize = "alpha"))]
+  ALPHA,
+}
+
+impl ReleaseType {
+  /// Creates a vec of all applying Release Channels (ALPHA -> ALPHA, Beta, Release)
+  pub fn to_vec(self) -> Vec<ReleaseType> {
+    match self {
+      ReleaseType::RELEASE => vec![Self::RELEASE],
+      ReleaseType::BETA => vec![Self::BETA, Self::RELEASE],
+      ReleaseType::ALPHA => vec![Self::ALPHA, Self::BETA, Self::RELEASE],
+    }
+  }
 }
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, Default, PartialEq, Eq, PartialOrd, Ord)]
@@ -35,6 +58,19 @@ pub enum ModSource {
   // CURSEFORGE,
   #[default]
   UNKNOWN,
+}
+
+impl ModMeta {
+  pub fn to_request_parmemeters(
+    self,
+    release_channel: Vec<ReleaseType>,
+  ) -> LatestVersionRequestBody {
+    LatestVersionRequestBody {
+      version_types: release_channel,
+      game_versions: self.mc_versions,
+      loaders: self.loaders,
+    }
+  }
 }
 
 impl ModsIndex {

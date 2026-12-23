@@ -11,6 +11,7 @@ use std::{
 
 use crate::{
   common::java_manager::JavaVersion,
+  config::mod_index::ReleaseType,
   debug,
   software::{McVersion, ServerSoftware},
   tui::modals::run::Ram,
@@ -35,6 +36,9 @@ pub struct ProjectConfig {
   pub jar_file: PathBuf,
   pub ram: Ram,
   pub java_install: Option<JavaVersion>,
+  /// Which Release types (Alpha/Beta/Release) will be suggested when downloading a mod
+  /// If not set it will use the global setting
+  pub release_channel: Option<ReleaseType>,
 }
 
 impl ProjectConfig {
