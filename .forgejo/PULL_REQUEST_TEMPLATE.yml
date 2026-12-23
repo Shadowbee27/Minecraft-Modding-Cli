@@ -1,10 +1,6 @@
 name: Pull request template
 about: Template for pull requests
 body:
-  - type: markdown
-    attributes:
-      value: Please read the [Pull Request Guidelines](https://codeberg.org/comaps/comaps/src/branch/main/docs/PR_GUIDE.md) before submitting your pull request.
-
   - type: textarea
     attributes:
       label: Description

@@ -1,5 +1,5 @@
 name: 'Feature'
-about: 'Use this template for suggestions a new feature!'
+about: 'Use this template to suggest a new feature!'
 title: 'Feat: '
 labels:
   - 'Kind/Feature'
@@ -8,18 +8,20 @@ body:
     id: terms
     label: Terms
     visible: [form]
-    description: By submitting this feature request, you agree to follow our [Code of Conduct](https://codeberg.org/shadowbee/Minecraft-Modding-Cli/src/branch/main/CODE_OF_CONDUCT.md)
-    options:
-      - label: I agree to follow this project's Code of Conduct
-        required: true
-      - label: I have check that theres no open issue that requests the
-        required: true
+    attributes:
+      label: Terms
+      description: By submitting this feature request, you agree to follow our [Code of Conduct](https://codeberg.org/shadowbee/Minecraft-Modding-Cli/src/branch/main/CODE_OF_CONDUCT.md)
+      options:
+        - label: I agree to follow this project's Code of Conduct
+          required: true
+        - label: I have checked that there's no open issue that requests the same feature
+          required: true
 
   - type: textarea
     id: feature
+    attributes:
+      label: What should be added?
+      description: Describe the feature and the problem it would solve.
+      placeholder: I would like to be able to...
     validations:
       required: true
-    attributes:
-      label: What be added?
-      description: What feature should be added?
-      placeholder: What feature should be added?
