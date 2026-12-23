@@ -27,10 +27,10 @@ body:
     id: terms
     attributes:
       label: Checks
-      # description: By submitting this issue, you agree to follow our [Code of Conduct](https://example.com)
+      description: By submitting this issue report, you agree to follow our [Code of Conduct](https://codeberg.org/shadowbee/Minecraft-Modding-Cli/src/branch/main/CODE_OF_CONDUCT.md)
       options:
-        # - label: I agree to follow this project's Code of Conduct
-        #   required: true
+        - label: I agree to follow this project's Code of Conduct
+          required: true
         # - label: I have also read the CONTRIBUTION.MD
         #   required: true
         #   visible: [form]

@@ -4,12 +4,13 @@ title: 'Enh: '
 labels:
   - 'Kind/Enhancement'
 body:
-  # TODO: Add agreeing to code-of-conduct etc.
   - type: checkboxes
     id: terms
     visible: [form]
-    description: By submitting this issue, you agree need to agree to the following
+    description: By submitting this enhancement idea, you agree to follow our [Code of Conduct](https://codeberg.org/shadowbee/Minecraft-Modding-Cli/src/branch/main/CODE_OF_CONDUCT.md)
     options:
+      - label: I agree to follow this project's Code of Conduct
+        required: true
       - label: I have check that theres no open issue that requests the
         required: true
 
