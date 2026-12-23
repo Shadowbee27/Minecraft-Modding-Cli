@@ -1,0 +1,23 @@
+name: 'Feature'
+about: 'Use this template for suggestions a new feature!'
+title: 'Feat: '
+labels:
+  - 'Kind/Feature'
+body:
+  # TODO: Add agreeing to code-of-conduct etc.
+  - type: checkboxes
+    id: terms
+    visible: [form]
+    description: By submitting this issue, you agree need to agree to the following
+    options:
+      - label: I have check that theres no open issue that requests the
+        required: true
+
+  - type: textarea
+    id: feature
+    validations:
+      required: true
+    attributes:
+      label: What be added?
+      description: What feature should be added?
+      placeholder: What feature should be added?
