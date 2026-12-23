@@ -6,6 +6,7 @@ labels:
 body:
   - type: checkboxes
     id: terms
+    label: Terms
     visible: [form]
     description: By submitting this enhancement idea, you agree to follow our [Code of Conduct](https://codeberg.org/shadowbee/Minecraft-Modding-Cli/src/branch/main/CODE_OF_CONDUCT.md)
     options:

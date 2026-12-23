@@ -4,9 +4,9 @@ title: 'Feat: '
 labels:
   - 'Kind/Feature'
 body:
-  # TODO: Add agreeing to code-of-conduct etc.
   - type: checkboxes
     id: terms
+    label: Terms
     visible: [form]
     description: By submitting this feature request, you agree to follow our [Code of Conduct](https://codeberg.org/shadowbee/Minecraft-Modding-Cli/src/branch/main/CODE_OF_CONDUCT.md)
     options:
