@@ -1,4 +1,4 @@
-There is a English version at https://codeberg.org/shadowbee/Minecraft-Modding-Cli/src/branch/main/CODE_OF_CONDUCT.DE.md
+There is a English version at https://codeberg.org/shadowbee/Minecraft-Modding-Cli/src/branch/main/CODE_OF_CONDUCT.md
 # Contributor Covenant 3.0 (deutsche Übersetzung)
 
 ## Unser Versprechen
