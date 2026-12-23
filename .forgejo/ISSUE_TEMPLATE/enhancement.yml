@@ -1,0 +1,24 @@
+name: 'Enhancement'
+about: 'Use this template for suggestions for enhancements to existing features!'
+title: 'Enh: '
+labels:
+  - 'Kind/Enhancement'
+body:
+  - type: checkboxes
+    id: terms
+    visible: [form]
+    description: By submitting this enhancement idea, you agree to follow our [Code of Conduct](https://codeberg.org/shadowbee/Minecraft-Modding-Cli/src/branch/main/CODE_OF_CONDUCT.md)
+    options:
+      - label: I agree to follow this project's Code of Conduct
+        required: true
+      - label: I have check that theres no open issue that requests the
+        required: true
+
+  - type: textarea
+    id: improvement
+    validations:
+      required: true
+    attributes:
+      label: What can be enhanced?
+      description: What can be enhanced?
+      placeholder: What can be enhanced!
