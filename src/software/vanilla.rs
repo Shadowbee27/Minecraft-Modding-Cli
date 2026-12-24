@@ -1,20 +1,23 @@
+use std::path::{Path, PathBuf};
+
 use color_eyre::Result;
-use reqwest::Client as AClient;
-use reqwest::blocking::Client as BClient;
+use reqwest::{Client as AClient, blocking::Client as BClient};
 use serde::{Deserialize, Serialize};
-use std::path::Path;
-use std::path::PathBuf;
 use tokio::runtime::Runtime;
 
-use super::Software;
-use super::SupportedVersion;
-use crate::common::reqwest::download::download_file;
-use crate::config::project_conf::ProjectConfig;
-use crate::software::ServerSoftware;
-use crate::tui::common::simple_prompt::yes_no_prompt;
-use crate::tui::dialogs::minecraft::mc_version_select;
-use crate::tui::dialogs::update::WhatToUpdate;
-use crate::tui::dialogs::update::what_to_update;
+use super::{Software, SupportedVersion};
+use crate::{
+  common::reqwest::download::download_file,
+  config::project_conf::ProjectConfig,
+  software::ServerSoftware,
+  tui::{
+    common::simple_prompt::yes_no_prompt,
+    dialogs::{
+      minecraft::mc_version_select,
+      update::{WhatToUpdate, what_to_update},
+    },
+  },
+};
 
 const VANILLA_URL: &str = "https://piston-meta.mojang.com/mc/game/version_manifest.json";
 
@@ -68,6 +71,7 @@ impl VanillaMetadata {
 
 impl Software for Vanilla {
   const NAME: &str = "Vanilla";
+
   fn install(&mut self, mut pconf: ProjectConfig, pdir: &Path) -> Result<()> {
     let metadata = get_vanilla_metadata()?;
     let mut info_url = String::new();
@@ -147,7 +151,8 @@ impl Software for Vanilla {
   where
     Self: Sized + Clone,
   {
-    self.flavor_version = mc_version_select(&super::ServerSoftware::VANILLA(Vanilla::default()))?.0;
+    self.flavor_version =
+      mc_version_select(&super::ServerSoftware::VANILLA(Vanilla::default()))?.0;
     Ok(())
   }
 }
@@ -172,8 +177,7 @@ mod tests {
   use super::*;
   use crate::debug;
 
-  const METADATA: &str =
-    "https://piston-meta.mojang.com/v1/packages/dc69be58cf16ad99f4b1ae7360c9a29c8c819ca5/26.2.json";
+  const METADATA: &str = "https://piston-meta.mojang.com/v1/packages/dc69be58cf16ad99f4b1ae7360c9a29c8c819ca5/26.2.json";
 
   #[test]
   fn vanilla_metadata() {

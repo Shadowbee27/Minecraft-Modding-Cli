@@ -1,14 +1,15 @@
+use std::{
+  fmt::{self, Display},
+  path::{Path, PathBuf},
+  str::FromStr,
+};
+
 use color_eyre::{
   Result,
   eyre::{ContextCompat, Ok, eyre},
 };
 use date::Date;
 use serde::{Deserialize, Serialize};
-use std::{
-  fmt::{self, Display},
-  path::{Path, PathBuf},
-  str::FromStr,
-};
 use strum::EnumIter;
 
 use crate::{
@@ -194,7 +195,9 @@ impl ServerSoftware {
       ServerSoftware::FABRIC(mut fabric) => fabric.update(pconf, pdir),
       ServerSoftware::FOLIA(mut folia) => folia.update(pconf, pdir),
       ServerSoftware::FORGE(mut forge) => forge.update(pconf, pdir),
-      ServerSoftware::LegacyFabric(mut legacy_fabric) => legacy_fabric.update(pconf, pdir),
+      ServerSoftware::LegacyFabric(mut legacy_fabric) => {
+        legacy_fabric.update(pconf, pdir)
+      }
       ServerSoftware::NEOFORGE(mut neo_forge) => neo_forge.update(pconf, pdir),
       ServerSoftware::PAPER(mut paper) => paper.update(pconf, pdir),
       ServerSoftware::PURPUR(mut purpur) => purpur.update(pconf, pdir),
@@ -204,6 +207,7 @@ impl ServerSoftware {
       ServerSoftware::BABRIC(mut babric) => babric.update(pconf, pdir),
     }
   }
+
   pub fn get_supported_minecraft_versions(&self) -> Result<Vec<SupportedVersion>> {
     match self {
       Self::FABRIC(_) => Fabric::get_supported_minecraft_versions(),
@@ -225,7 +229,11 @@ impl ServerSoftware {
     T::NAME
   }
 
-  pub fn install(&mut self, project_config: ProjectConfig, server_dir: &Path) -> Result<()> {
+  pub fn install(
+    &mut self,
+    project_config: ProjectConfig,
+    server_dir: &Path,
+  ) -> Result<()> {
     match self {
       Self::FABRIC(f) => f.install(project_config, server_dir),
       Self::FOLIA(f) => f.install(project_config, server_dir),
@@ -250,9 +258,11 @@ impl ServerSoftware {
       | Self::QUILT(_)
       | Self::BABRIC(_)
       | Self::LegacyFabric(_) => Some("mods/"),
-      Self::FOLIA(_) | Self::PAPER(_) | Self::BUKKIT(_) | Self::SPIGGOT(_) | Self::PURPUR(_) => {
-        Some("plugins/")
-      }
+      Self::FOLIA(_)
+      | Self::PAPER(_)
+      | Self::BUKKIT(_)
+      | Self::SPIGGOT(_)
+      | Self::PURPUR(_) => Some("plugins/"),
       Self::VANILLA(_) => None,
     }
   }

@@ -1,10 +1,13 @@
+use std::path::PathBuf;
+
 use color_eyre::Result;
 use serde::{Deserialize, Serialize};
-use std::path::PathBuf;
 
 use super::Java;
 
-#[derive(Debug, Clone, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[derive(
+  Debug, Clone, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize,
+)]
 pub struct Java17 {
   pub version: String,
   pub vendor: String,

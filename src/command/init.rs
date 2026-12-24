@@ -1,10 +1,11 @@
-use clap::clap_derive::*;
-use color_eyre::{Result, eyre::ContextCompat};
 // use semver::Version;
 use std::{
   fs::{self, exists},
   path::PathBuf,
 };
+
+use clap::clap_derive::*;
+use color_eyre::{Result, eyre::ContextCompat};
 // use strum::IntoEnumIterator;
 use walkdir::WalkDir;
 

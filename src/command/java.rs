@@ -1,6 +1,7 @@
+use std::path::PathBuf;
+
 use clap::clap_derive::*;
 use color_eyre::Result;
-use std::path::PathBuf;
 
 use crate::{
   common::java_manager::{
@@ -8,7 +9,9 @@ use crate::{
     twenty_one::Java21,
   },
   config::{global_conf::Config, project_conf::ProjectConfig},
-  tui::dialogs::java::{select_java, select_java_version, select_java_version_for_mc_version},
+  tui::dialogs::java::{
+    select_java, select_java_version, select_java_version_for_mc_version,
+  },
 };
 
 #[derive(clap::Subcommand, Debug, Clone)]
@@ -33,7 +36,9 @@ pub struct JavaManagerSetArgs {
 pub fn java_manager(args: JavaManagerArgs) -> Result<()> {
   match args {
     JavaManagerArgs::List(_) => java_manager_list()?,
-    JavaManagerArgs::Set(java_manager_set_args) => java_manager_set(java_manager_set_args)?,
+    JavaManagerArgs::Set(java_manager_set_args) => {
+      java_manager_set(java_manager_set_args)?
+    }
     JavaManagerArgs::SetDefault(_) => java_manager_set_default()?,
     JavaManagerArgs::Install(_) => java_manager_install()?,
   }

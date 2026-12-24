@@ -1,9 +1,10 @@
+use std::{path::PathBuf, process::Command};
+
 use color_eyre::{
   Result,
   eyre::{ContextCompat, eyre},
 };
 use rayon::prelude::*;
-use std::{path::PathBuf, process::Command};
 
 use crate::{common::java_manager::JavaVersion, debug};
 
@@ -49,7 +50,9 @@ fn get_jvm_info(java_path: &PathBuf) -> Result<JavaInfo> {
 
       for line in output.lines() {
         let line = line.trim();
-        if line.contains("java.runtime.version") && java_info.java_runtime_version.is_empty() {
+        if line.contains("java.runtime.version")
+          && java_info.java_runtime_version.is_empty()
+        {
           let (_, java_runtime_version) = line
             .split_once("=")
             .wrap_err("Failed to parse java.runtime.version")?;

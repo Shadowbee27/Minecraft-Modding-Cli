@@ -1,7 +1,8 @@
+use std::{fmt, io, process::exit};
+
 use color_eyre::{Result, eyre::eyre};
 use colorful::{Color, Colorful};
 use inquire::{InquireError, Select};
-use std::{fmt, io, process::exit};
 use strum::{EnumIter, IntoEnumIterator};
 
 use crate::tui::dialogs::ESC_TO_CANCEL;

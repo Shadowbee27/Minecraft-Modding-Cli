@@ -1,13 +1,14 @@
+use std::{
+  fs::{self, exists},
+  path::PathBuf,
+};
+
 use color_eyre::{
   Result,
   eyre::{Context, eyre},
 };
 use semver::{BuildMetadata, Prerelease, Version};
 use serde::{Deserialize, Serialize};
-use std::{
-  fs::{self, exists},
-  path::PathBuf,
-};
 
 use crate::{
   common::java_manager::JavaVersion,
@@ -67,7 +68,8 @@ impl ProjectConfig {
       PathBuf::from(PROJECT_CONFIG_PATH)
     };
 
-    let exists = exists(&conf_path).wrap_err("Failed to check if project-config exists")?;
+    let exists =
+      exists(&conf_path).wrap_err("Failed to check if project-config exists")?;
 
     if !exists {
       return Err(eyre!("Config not found in current directory!"));

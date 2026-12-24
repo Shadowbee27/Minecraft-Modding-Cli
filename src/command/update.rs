@@ -1,6 +1,7 @@
+use std::path::PathBuf;
+
 use clap::clap_derive::*;
 use color_eyre::Result;
-use std::path::PathBuf;
 
 use crate::config::project_conf;
 

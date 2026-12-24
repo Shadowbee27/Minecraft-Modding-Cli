@@ -2,15 +2,14 @@
 // Taken form https://gist.github.com/Tapanhaz/096e299bf060607b572d700e89a62529 and modified
 //
 
-use crate::debug;
+use std::{cmp::min, fmt, fs::File, io::Write};
+
 use color_eyre::Result;
 use futures_util::StreamExt;
 use indicatif::{ProgressBar, ProgressStyle};
 use reqwest::Client;
-use std::cmp::min;
-use std::fmt;
-use std::fs::File;
-use std::io::Write;
+
+use crate::debug;
 
 pub struct DownloadError {}
 

@@ -1,7 +1,8 @@
+use std::{fmt, process::exit};
+
 use color_eyre::Result;
 use colorful::{Color, Colorful};
 use inquire::InquireError;
-use std::{fmt, process::exit};
 
 use crate::tui::{
   common::simple_prompt::{single_choice, single_choice_fallback},

@@ -1,12 +1,17 @@
+use std::process::exit;
+
 use color_eyre::Result;
 use colorful::{Color, Colorful};
 use inquire::InquireError;
-use std::process::exit;
 use strum::IntoEnumIterator;
 
-use crate::software::ServerSoftware;
-use crate::tui::common::simple_prompt::{single_choice, single_choice_fallback};
-use crate::tui::dialogs::{EMPTY_TO_CANCEL, ESC_TO_CANCEL};
+use crate::{
+  software::ServerSoftware,
+  tui::{
+    common::simple_prompt::{single_choice, single_choice_fallback},
+    dialogs::{EMPTY_TO_CANCEL, ESC_TO_CANCEL},
+  },
+};
 
 pub fn server_software_selector() -> Result<ServerSoftware> {
   match single_choice(

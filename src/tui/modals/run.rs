@@ -1,3 +1,16 @@
+use std::{
+  fmt,
+  io::{BufRead, BufReader, Read, Write},
+  path::PathBuf,
+  process::{Child, ChildStdin, Command, Stdio},
+  sync::{
+    Arc, RwLock,
+    mpsc::{self, Sender},
+  },
+  thread::{self},
+  time::Duration,
+};
+
 use color_eyre::{Result, eyre::Context};
 use crossterm::{
   event::{self, Event, KeyCode, KeyEvent, KeyEventKind},
@@ -13,21 +26,6 @@ use ratatui::{
   widgets::{Block, Paragraph, Widget},
 };
 use serde::{Deserialize, Serialize};
-use std::{
-  fmt,
-  io::{BufReader, Write},
-  path::PathBuf,
-  process::{Child, ChildStdin, Command, Stdio},
-  sync::{
-    Arc, RwLock,
-    mpsc::{self, Sender},
-  },
-  thread::{self},
-};
-use std::{
-  io::{BufRead, Read},
-  time::Duration,
-};
 
 use crate::{
   common::java_manager::JavaVersion,
@@ -116,7 +114,10 @@ impl MemorySize {
   }
 }
 
-pub fn init_run_server_modal(exe_args: ExeArgs, server_info: ServerDetails) -> Result<()> {
+pub fn init_run_server_modal(
+  exe_args: ExeArgs,
+  server_info: ServerDetails,
+) -> Result<()> {
   enable_raw_mode()?;
   ratatui::run(|terminal| RunApp::new(exe_args, server_info).run(terminal))?;
   Ok(())
@@ -272,18 +273,20 @@ impl RunApp {
         _ => {}
       },
 
-      RunState::Console if key_event.kind == KeyEventKind::Press => match key_event.code {
-        KeyCode::Enter => {
-          self.submit_message();
-          self.state = RunState::Overview;
+      RunState::Console if key_event.kind == KeyEventKind::Press => {
+        match key_event.code {
+          KeyCode::Enter => {
+            self.submit_message();
+            self.state = RunState::Overview;
+          }
+          KeyCode::Char(to_insert) => self.enter_char(to_insert),
+          KeyCode::Backspace => self.delete_char(),
+          KeyCode::Left => self.move_cursor_left(),
+          KeyCode::Right => self.move_cursor_right(),
+          KeyCode::Esc => self.state = RunState::Overview,
+          _ => {}
         }
-        KeyCode::Char(to_insert) => self.enter_char(to_insert),
-        KeyCode::Backspace => self.delete_char(),
-        KeyCode::Left => self.move_cursor_left(),
-        KeyCode::Right => self.move_cursor_right(),
-        KeyCode::Esc => self.state = RunState::Overview,
-        _ => {}
-      },
+      }
 
       RunState::Overview => match key_event.code {
         KeyCode::Char('q') => self.state = RunState::Exiting,
@@ -400,7 +403,8 @@ impl RunApp {
       let from_left_to_current_index = current_index - 1;
 
       // Getting all characters before the selected character.
-      let before_char_to_delete = self.input.input.chars().take(from_left_to_current_index);
+      let before_char_to_delete =
+        self.input.input.chars().take(from_left_to_current_index);
       // Getting all characters after selected character.
       let after_char_to_delete = self.input.input.chars().skip(current_index);
 
@@ -555,7 +559,9 @@ impl Widget for ConsoleInput {
         " Stop & Quit ".into(),
         "<y> ".into(),
       ]),
-      RunState::Console => Line::from(vec![" Exit Console ".into(), "<Esc> ".blue().bold()]),
+      RunState::Console => {
+        Line::from(vec![" Exit Console ".into(), "<Esc> ".blue().bold()])
+      }
       RunState::Overview => Line::from(vec![
         " Console ".into(),
         "<ENTER> ".blue().bold(),

@@ -1,3 +1,8 @@
+use std::{
+  path::{Path, PathBuf},
+  process::Command,
+};
+
 use color_eyre::{
   Result,
   eyre::{ContextCompat, OptionExt, eyre},
@@ -7,21 +12,21 @@ use rayon::prelude::*;
 use reqwest::blocking::Client;
 use semver::Version;
 use serde::{Deserialize, Serialize};
-use std::path::{Path, PathBuf};
-use std::process::Command;
 use tokio::runtime::Runtime;
 
-use super::Software;
-use super::SupportedVersion;
+use super::{Software, SupportedVersion};
 use crate::{
   common::reqwest::download::download_file,
+  config::project_conf::ProjectConfig,
   software::ServerSoftware,
   tui::{
     common::simple_prompt::yes_no_prompt,
-    dialogs::{minecraft::mc_version_select, update::what_to_update},
+    dialogs::{
+      minecraft::mc_version_select,
+      update::{WhatToUpdate, what_to_update},
+    },
   },
 };
-use crate::{config::project_conf::ProjectConfig, tui::dialogs::update::WhatToUpdate};
 
 const QUILT_URL: &str = "https://meta.quiltmc.org/v3/versions";
 
@@ -74,6 +79,7 @@ impl QuiltInstallerGetLatest for Vec<QuiltMetaInstaller> {
 
 impl Software for Quilt {
   const NAME: &str = "Quilt";
+
   fn install(&mut self, pconf: ProjectConfig, pdir: &Path) -> Result<()> {
     let meta = get_quilt_meta()?;
 

@@ -1,21 +1,31 @@
+use std::{
+  collections::HashMap,
+  fmt,
+  path::{Path, PathBuf},
+  process::exit,
+};
+
 use color_eyre::Result;
 use colorful::{Color, Colorful};
 use rayon::prelude::*;
-use reqwest::Client as AClient;
-use reqwest::blocking::Client as BClient;
+use reqwest::{Client as AClient, blocking::Client as BClient};
 use serde::{Deserialize, Serialize};
-use std::path::PathBuf;
-use std::{collections::HashMap, fmt, path::Path, process::exit};
 use tokio::runtime::Runtime;
 
 use super::{Software, SupportedVersion};
-use crate::common::reqwest::download::download_file;
-use crate::config::project_conf::ProjectConfig;
-use crate::software::{McVersion, ServerSoftware};
-use crate::tui::common::simple_prompt::yes_no_prompt;
-use crate::tui::dialogs::flavor::select_flavor_version;
-use crate::tui::dialogs::minecraft::mc_version_select;
-use crate::tui::dialogs::update::{WhatToUpdate, what_to_update};
+use crate::{
+  common::reqwest::download::download_file,
+  config::project_conf::ProjectConfig,
+  software::{McVersion, ServerSoftware},
+  tui::{
+    common::simple_prompt::yes_no_prompt,
+    dialogs::{
+      flavor::select_flavor_version,
+      minecraft::mc_version_select,
+      update::{WhatToUpdate, what_to_update},
+    },
+  },
+};
 
 const FOLIA_URL: &str = "https://fill.papermc.io/v3/projects/folia";
 
@@ -33,6 +43,7 @@ pub struct Folia {
 
 impl Software for Folia {
   const NAME: &str = "Folia";
+
   fn install(&mut self, mut pconf: ProjectConfig, pdir: &Path) -> Result<()> {
     self.get_self_versions(&pconf.mc_version)?;
     let download_url = get_build_url(self.flavor_version, &pconf.mc_version.0)?;
@@ -146,7 +157,10 @@ struct FoliaBuildDownloadMeta {
   url: String,
 }
 
-fn get_build_url<T: fmt::Display, G: fmt::Display>(build: T, mc_version: G) -> Result<String> {
+fn get_build_url<T: fmt::Display, G: fmt::Display>(
+  build: T,
+  mc_version: G,
+) -> Result<String> {
   let client = BClient::new();
   let info = client
     .get(format!(

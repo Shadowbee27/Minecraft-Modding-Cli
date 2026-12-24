@@ -1,11 +1,12 @@
-use color_eyre::Result;
-use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
-use sha2::{Digest, Sha512};
 use std::{
   fs::{DirEntry, File, read_dir},
   io::{BufReader, Read},
   time::Instant,
 };
+
+use color_eyre::Result;
+use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
+use sha2::{Digest, Sha512};
 
 use crate::{
   config::mod_index::{ModMeta, ModsIndex},

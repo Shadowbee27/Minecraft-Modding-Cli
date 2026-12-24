@@ -22,13 +22,16 @@ pub struct Deps {
   pub dependency_type: DepsType,
 }
 
-#[allow(non_camel_case_types)]
 #[derive(Debug, Clone, Copy, Deserialize, Serialize, PartialEq, Eq, PartialOrd, Ord)]
 pub enum DepsType {
-  required,
-  optional,
-  incompatible,
-  embedded,
+  #[serde(rename(deserialize = "required", serialize = "required"))]
+  Required,
+  #[serde(rename(deserialize = "optional", serialize = "optional"))]
+  Optional,
+  #[serde(rename(deserialize = "incompatible", serialize = "incompatible"))]
+  Incompatible,
+  #[serde(rename(deserialize = "embedded", serialize = "embedded"))]
+  Embedded,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Deserialize, Serialize)]

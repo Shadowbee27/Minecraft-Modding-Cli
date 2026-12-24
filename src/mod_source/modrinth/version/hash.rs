@@ -1,6 +1,7 @@
+use std::fmt;
+
 use color_eyre::Result;
 use reqwest::{StatusCode, blocking::Client};
-use std::fmt;
 
 use super::super::structs::VersionFile;
 use crate::{
@@ -10,7 +11,10 @@ use crate::{
 
 const API_EXT: &str = "v2/version_file/";
 
-pub fn get_version_from_hash<T: fmt::Display>(hash: T, mod_meta: &mut ModMeta) -> Result<()> {
+pub fn get_version_from_hash<T: fmt::Display>(
+  hash: T,
+  mod_meta: &mut ModMeta,
+) -> Result<()> {
   let url = format!(
     "{}{}{}{}",
     MODRINTH_API_URL, API_EXT, hash, "?algorithm=sha512"

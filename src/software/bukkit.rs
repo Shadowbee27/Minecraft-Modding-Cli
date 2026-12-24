@@ -1,26 +1,38 @@
-use color_eyre::eyre::eyre;
-use color_eyre::{Result, eyre::OptionExt};
+use std::{
+  path::{Path, PathBuf},
+  process::Command,
+};
+
+use color_eyre::{
+  Result,
+  eyre::{OptionExt, eyre},
+};
 use colorful::{Color, Colorful};
 use serde::{Deserialize, Serialize};
-use std::path::{Path, PathBuf};
-use std::process::Command;
 
-use super::Software;
-use super::SupportedVersion;
-use crate::config::global_conf::get_buildtools_build_dir;
-use crate::config::project_conf::ProjectConfig;
-use crate::debug;
-use crate::software::ServerSoftware;
-use crate::software::buildtools::{download_build_tools_jar, get_mc_versions};
-use crate::tui::common::simple_prompt::yes_no_prompt;
-use crate::tui::dialogs::minecraft::mc_version_select;
-use crate::tui::dialogs::update::{WhatToUpdate, what_to_update};
+use super::{Software, SupportedVersion};
+use crate::{
+  config::{global_conf::get_buildtools_build_dir, project_conf::ProjectConfig},
+  debug,
+  software::{
+    ServerSoftware,
+    buildtools::{download_build_tools_jar, get_mc_versions},
+  },
+  tui::{
+    common::simple_prompt::yes_no_prompt,
+    dialogs::{
+      minecraft::mc_version_select,
+      update::{WhatToUpdate, what_to_update},
+    },
+  },
+};
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct Bukkit {}
 
 impl Software for Bukkit {
   const NAME: &str = "Bukkit";
+
   fn install(&mut self, mut pconf: ProjectConfig, pdir: &Path) -> Result<()> {
     debug!(pdir);
     let path = format!(
@@ -58,7 +70,8 @@ impl Software for Bukkit {
       return Err(eyre!("Failed to run Buildtools, {}", result.status));
     }
 
-    pconf.jar_file = PathBuf::from(pdir).join(format!("craftbukzkit-{}.jar", pconf.mc_version.0));
+    pconf.jar_file =
+      PathBuf::from(pdir).join(format!("craftbukzkit-{}.jar", pconf.mc_version.0));
     pconf.save(&Some(pdir.to_path_buf()))?;
 
     println!("{}", eoo.color(Color::Green).bold());

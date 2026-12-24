@@ -8,7 +8,9 @@ pub mod index;
 pub mod modrinth;
 pub mod shared;
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, EnumIter, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(
+  Debug, Clone, Copy, Serialize, Deserialize, EnumIter, PartialEq, Eq, PartialOrd, Ord,
+)]
 pub enum ModSource {
   // CURSEFORGE,
   MODRINTH,

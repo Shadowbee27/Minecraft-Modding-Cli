@@ -1,7 +1,6 @@
 use color_eyre::Result;
 use quick_xml::de::from_str;
-use reqwest::Client;
-use reqwest::header;
+use reqwest::{Client, header};
 use serde::Deserialize;
 
 use crate::debug;
@@ -30,9 +29,12 @@ pub struct VersionsList {
 
 ///
 /// ```
-/// get_versions("net/neoforged/neoforge","https://maven.neoforged.net/releases").unwarp();
+/// get_versions(
+///   "net/neoforged/neoforge",
+///   "https://maven.neoforged.net/releases"
+/// )
+/// .unwarp();
 /// ```
-///
 pub async fn get_versions<T: std::fmt::Display, G: std::fmt::Display>(
   group_id: T,
   base_url: G,

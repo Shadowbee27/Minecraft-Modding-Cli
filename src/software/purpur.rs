@@ -1,19 +1,25 @@
+use std::path::{Path, PathBuf};
+
 use color_eyre::Result;
 use rayon::prelude::*;
-use reqwest::Client as AClient;
-use reqwest::blocking::Client as BClient;
+use reqwest::{Client as AClient, blocking::Client as BClient};
 use serde::{Deserialize, Serialize};
-use std::path::{Path, PathBuf};
 use tokio::runtime::Runtime;
 
 use super::{Software, SupportedVersion};
-use crate::common::reqwest::download::download_file;
-use crate::config::project_conf::ProjectConfig;
-use crate::software::ServerSoftware;
-use crate::tui::common::simple_prompt::yes_no_prompt;
-use crate::tui::dialogs::flavor::select_flavor_version;
-use crate::tui::dialogs::minecraft::mc_version_select;
-use crate::tui::dialogs::update::{WhatToUpdate, what_to_update};
+use crate::{
+  common::reqwest::download::download_file,
+  config::project_conf::ProjectConfig,
+  software::ServerSoftware,
+  tui::{
+    common::simple_prompt::yes_no_prompt,
+    dialogs::{
+      flavor::select_flavor_version,
+      minecraft::mc_version_select,
+      update::{WhatToUpdate, what_to_update},
+    },
+  },
+};
 
 const PURPUR_URL: &str = "https://api.purpurmc.org/v2/purpur";
 
@@ -60,6 +66,7 @@ pub struct Purpur {
 
 impl Software for Purpur {
   const NAME: &str = "Purpur";
+
   fn install(&mut self, mut pconf: ProjectConfig, pdir: &Path) -> Result<()> {
     self.get_self_versions(&pconf.mc_version)?;
 
@@ -129,7 +136,8 @@ impl Software for Purpur {
   {
     let info = get_purpur_versions(&mc_version.0)?;
     self.flavor_version =
-      select_flavor_version(info.to_vec().par_iter().map(|v| v.as_str()).collect())?.to_string();
+      select_flavor_version(info.to_vec().par_iter().map(|v| v.as_str()).collect())?
+        .to_string();
     Ok(())
   }
 }

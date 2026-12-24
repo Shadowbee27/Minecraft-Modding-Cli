@@ -1,22 +1,32 @@
-use color_eyre::eyre::eyre;
-use color_eyre::{Result, eyre::OptionExt};
+use std::{
+  path::{Path, PathBuf},
+  process::Command,
+};
+
+use color_eyre::{
+  Result,
+  eyre::{OptionExt, eyre},
+};
 use colorful::{Color, Colorful};
 use regex::Regex;
 use reqwest::Client;
 use serde::{Deserialize, Serialize};
-use std::path::{Path, PathBuf};
-use std::process::Command;
 use tokio::runtime::Runtime;
 
 use super::{ServerSoftware, Software, SupportedVersion};
-use crate::common::maven::get_versions as get_maven_versions;
-use crate::common::reqwest::download::download_file;
-use crate::config::project_conf::ProjectConfig;
-use crate::software::McVersion;
-use crate::tui::common::simple_prompt::yes_no_prompt;
-use crate::tui::dialogs::flavor::select_flavor_version;
-use crate::tui::dialogs::minecraft::mc_version_select;
-use crate::tui::dialogs::update::{WhatToUpdate, what_to_update};
+use crate::{
+  common::{maven::get_versions as get_maven_versions, reqwest::download::download_file},
+  config::project_conf::ProjectConfig,
+  software::McVersion,
+  tui::{
+    common::simple_prompt::yes_no_prompt,
+    dialogs::{
+      flavor::select_flavor_version,
+      minecraft::mc_version_select,
+      update::{WhatToUpdate, what_to_update},
+    },
+  },
+};
 
 const NEOFORGE_URL: &str = "https://maven.neoforged.net/releases";
 
@@ -27,6 +37,7 @@ pub struct NeoForge {
 
 impl Software for NeoForge {
   const NAME: &str = "NeoForged";
+
   fn install(&mut self, mut pconf: ProjectConfig, pdir: &Path) -> Result<()> {
     self.get_self_versions(&pconf.mc_version)?;
 
@@ -121,7 +132,8 @@ impl Software for NeoForge {
   where
     Self: Sized + Clone,
   {
-    self.flavor_version = select_flavor_version(get_neo_version_for_mc_version(mc_version)?)?;
+    self.flavor_version =
+      select_flavor_version(get_neo_version_for_mc_version(mc_version)?)?;
     Ok(())
   }
 }
@@ -132,7 +144,9 @@ fn get_neoforge_versions() -> Result<Vec<String>> {
   Ok(meta.versioning.versions.list)
 }
 
-fn convert_neo_maven_version(neo_versions: Vec<String>) -> Result<Vec<(SupportedVersion, String)>> {
+fn convert_neo_maven_version(
+  neo_versions: Vec<String>,
+) -> Result<Vec<(SupportedVersion, String)>> {
   // This was done with help with AI
   let re = Regex::new(r"^(\d+)\.(\d+)(?:\.(\d+))?").unwrap();
   let mut supported_version: Vec<(SupportedVersion, String)> = Vec::new();
@@ -159,7 +173,10 @@ fn convert_neo_maven_version(neo_versions: Vec<String>) -> Result<Vec<(Supported
       } else if major >= 26 {
         // Minecraft 26+
         if patch > 0 {
-          SupportedVersion::from_string_bool(format!("{}.{}.{}", major, minor, patch), stable)
+          SupportedVersion::from_string_bool(
+            format!("{}.{}.{}", major, minor, patch),
+            stable,
+          )
         } else {
           SupportedVersion::from_string_bool(format!("{}.{}", major, minor), stable)
         }

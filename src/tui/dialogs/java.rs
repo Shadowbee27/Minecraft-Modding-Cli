@@ -1,3 +1,10 @@
+use std::{fmt, process::exit};
+
+use color_eyre::Result;
+use colorful::{Color, Colorful};
+use inquire::InquireError;
+use strum::IntoEnumIterator;
+
 use crate::{
   common::java_manager::JavaVersion,
   software::McVersion,
@@ -6,11 +13,6 @@ use crate::{
     dialogs::{EMPTY_TO_CANCEL, ESC_TO_CANCEL},
   },
 };
-use color_eyre::Result;
-use colorful::{Color, Colorful};
-use inquire::InquireError;
-use std::{fmt, process::exit};
-use strum::IntoEnumIterator;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub enum JavaSelect<'a> {

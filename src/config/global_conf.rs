@@ -1,12 +1,13 @@
-use color_eyre::{Result, eyre::Context};
-use dirs::{config_dir, config_local_dir};
-use serde::{Deserialize, Serialize};
 use std::{
   env::temp_dir,
   fs::{File, create_dir_all, exists, read_to_string, write},
   io::Write,
   path::PathBuf,
 };
+
+use color_eyre::{Result, eyre::Context};
+use dirs::{config_dir, config_local_dir};
+use serde::{Deserialize, Serialize};
 
 use crate::{
   common::java_manager::{
@@ -87,7 +88,8 @@ impl Config {
       .expect("Failed to get config dir")
       .join(CONFIG_PATH);
 
-    let exists = exists(&config_path).wrap_err("Failed to check if project-config exists")?;
+    let exists =
+      exists(&config_path).wrap_err("Failed to check if project-config exists")?;
 
     let toml_config: Config;
 

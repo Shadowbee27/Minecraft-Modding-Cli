@@ -8,8 +8,7 @@ use crate::{
   software::SupportedVersion,
 };
 
-const DOWNLOAD_URL: &str =
-  "https://hub.spigotmc.org/jenkins/job/BuildTools/lastBuild/artifact/target/BuildTools.jar";
+const DOWNLOAD_URL: &str = "https://hub.spigotmc.org/jenkins/job/BuildTools/lastBuild/artifact/target/BuildTools.jar";
 
 pub fn download_build_tools_jar(path: &str) -> Result<()> {
   Runtime::new()?.block_on(download_file(

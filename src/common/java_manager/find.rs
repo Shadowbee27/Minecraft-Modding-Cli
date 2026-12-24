@@ -1,13 +1,13 @@
-use color_eyre::Result;
-use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
 use std::path::PathBuf;
 
+use color_eyre::Result;
+use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
+
+use super::JavaVersion;
 use crate::common::java_manager::{
   check::check_javas,
   java_paths::{FILTERS, JavaPath, get_possible_paths},
 };
-
-use super::JavaVersion;
 
 pub fn find_javas() -> Result<Vec<JavaVersion>> {
   let java_paths = get_possible_paths();

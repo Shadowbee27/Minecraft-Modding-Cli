@@ -1,23 +1,32 @@
-use color_eyre::eyre::eyre;
-use color_eyre::{Result, eyre::OptionExt};
+use std::{
+  path::{Path, PathBuf},
+  process::Command,
+};
+
+use color_eyre::{
+  Result,
+  eyre::{OptionExt, eyre},
+};
 use colorful::{Color, Colorful};
 use rayon::prelude::*;
 use reqwest::Client;
 use serde::{Deserialize, Serialize};
-use std::path::{Path, PathBuf};
-use std::process::Command;
 use tokio::runtime::Runtime;
 
-use super::Software;
-use super::SupportedVersion;
-use crate::common::maven::get_versions;
-use crate::common::reqwest::download::download_file;
-use crate::config::project_conf::ProjectConfig;
-use crate::software::{McVersion, ServerSoftware};
-use crate::tui::common::simple_prompt::yes_no_prompt;
-use crate::tui::dialogs::flavor::select_flavor_version;
-use crate::tui::dialogs::minecraft::mc_version_select;
-use crate::tui::dialogs::update::{WhatToUpdate, what_to_update};
+use super::{Software, SupportedVersion};
+use crate::{
+  common::{maven::get_versions, reqwest::download::download_file},
+  config::project_conf::ProjectConfig,
+  software::{McVersion, ServerSoftware},
+  tui::{
+    common::simple_prompt::yes_no_prompt,
+    dialogs::{
+      flavor::select_flavor_version,
+      minecraft::mc_version_select,
+      update::{WhatToUpdate, what_to_update},
+    },
+  },
+};
 
 const FORGE_URL: &str = "https://maven.minecraftforge.net/releases";
 
@@ -28,10 +37,12 @@ pub struct Forge {
 
 impl Software for Forge {
   const NAME: &str = "Forge";
+
   fn install(&mut self, mut pconf: ProjectConfig, pdir: &Path) -> Result<()> {
     self.get_self_versions(&pconf.mc_version)?;
 
-    self.flavor_version = format!("{}-{}", pconf.mc_version.clone().0, self.flavor_version);
+    self.flavor_version =
+      format!("{}-{}", pconf.mc_version.clone().0, self.flavor_version);
 
     // https://maven.minecraftforge.net/net/minecraftforge/forge/26.2-65.1.3/forge-26.2-65.1.3-installer.jar
     let url = format!(
@@ -138,7 +149,8 @@ impl Software for Forge {
   where
     Self: Sized + Clone,
   {
-    self.flavor_version = select_flavor_version(get_forge_versions_for_mc_version(mc_version)?)?;
+    self.flavor_version =
+      select_flavor_version(get_forge_versions_for_mc_version(mc_version)?)?;
     Ok(())
   }
 }

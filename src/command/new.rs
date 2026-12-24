@@ -1,18 +1,23 @@
+use std::{
+  fs::{self, create_dir_all},
+  path::PathBuf,
+};
+
 use clap::clap_derive::*;
 use color_eyre::{
   Result,
   eyre::{Context, ContextCompat, eyre},
 };
-use std::fs::{self, create_dir_all};
-use std::path::PathBuf;
 
-use crate::tui::dialogs::minecraft::mc_version_select;
-use crate::tui::dialogs::software::server_software_selector;
 use crate::{
   common::get_current_full_dir,
   config::project_conf::{PROJECT_CONFIG_VERSION, ProjectConfig},
+  software::ServerSoftware,
+  tui::{
+    dialogs::{minecraft::mc_version_select, software::server_software_selector},
+    modals::run::Ram,
+  },
 };
-use crate::{software::ServerSoftware, tui::modals::run::Ram};
 
 #[derive(Parser, Debug, Clone)]
 #[command(version, about)]

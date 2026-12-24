@@ -69,8 +69,7 @@ pub enum ModrinthModLoader {
   // Risugami,
   // NilLoader,
   // Ornithe,
-  Quilt,
-  // Rift,
+  Quilt, // Rift,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Deserialize, Serialize)]
@@ -182,8 +181,7 @@ pub enum ModrinthPluginsLoader {
   Spigot,
   Bukkit,
   Folia,
-  Purpur,
-  // Sponge,
+  Purpur, // Sponge,
 }
 
 // Software Not yet supported

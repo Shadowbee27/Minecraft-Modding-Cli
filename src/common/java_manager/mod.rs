@@ -8,13 +8,13 @@ use date::Date;
 use serde::{Deserialize, Serialize};
 use strum::EnumIter;
 
+use super::java_manager::{
+  check::JavaInfo, eight::Java8, seventeen::Java17, twenty_five::Java25,
+  twenty_one::Java21,
+};
 use crate::{
   common::java_manager::find::find_javas, debug, software::McVersion,
   tui::dialogs::java::select_java_version_for_mc_version,
-};
-
-use super::java_manager::{
-  check::JavaInfo, eight::Java8, seventeen::Java17, twenty_five::Java25, twenty_one::Java21,
 };
 
 pub mod check;
@@ -25,7 +25,9 @@ pub mod seventeen;
 pub mod twenty_five;
 pub mod twenty_one;
 
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, EnumIter, Serialize, Deserialize)]
+#[derive(
+  Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, EnumIter, Serialize, Deserialize,
+)]
 pub enum JavaVersion {
   JAVA8(Java8),
   JAVA17(Java17),
@@ -100,6 +102,7 @@ impl JavaVersion {
       JavaVersion::JAVA21(_) => "Java 21".to_string(),
     }
   }
+
   pub fn is_stable(&self, mc_version: &McVersion) -> Result<bool> {
     let date = McVersion::get_date(&mc_version.0)?;
     if date < Date::from_str("2021-05-12").unwrap() {
@@ -185,6 +188,7 @@ impl JavaVersion {
 
     Ok(java_ver)
   }
+
   pub fn to_java(self) -> Box<dyn Java> {
     match self {
       JavaVersion::JAVA8(java) => Box::new(java),

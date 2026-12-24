@@ -1,5 +1,6 @@
-use color_eyre::Result;
 use std::{path::PathBuf, process::Command};
+
+use color_eyre::Result;
 
 pub mod java_manager;
 pub mod maven;

@@ -1,24 +1,29 @@
-use crate::software::ServerSoftware;
-use crate::tui::common::simple_prompt::yes_no_prompt;
-use crate::tui::dialogs::flavor::select_flavor_version;
-use crate::tui::dialogs::minecraft::mc_version_select;
-use crate::tui::dialogs::update::WhatToUpdate;
-use crate::tui::dialogs::update::what_to_update;
+use std::{
+  collections::HashMap,
+  fmt,
+  path::{Path, PathBuf},
+};
+
 use color_eyre::Result;
 use rayon::prelude::*;
-use reqwest::Client as AClient;
-use reqwest::blocking::Client as BClient;
+use reqwest::{Client as AClient, blocking::Client as BClient};
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
-use std::fmt;
-use std::path::Path;
-use std::path::PathBuf;
 use tokio::runtime::Runtime;
 
-use super::Software;
-use super::SupportedVersion;
-use crate::common::reqwest::download::download_file;
-use crate::config::project_conf::ProjectConfig;
+use super::{Software, SupportedVersion};
+use crate::{
+  common::reqwest::download::download_file,
+  config::project_conf::ProjectConfig,
+  software::ServerSoftware,
+  tui::{
+    common::simple_prompt::yes_no_prompt,
+    dialogs::{
+      flavor::select_flavor_version,
+      minecraft::mc_version_select,
+      update::{WhatToUpdate, what_to_update},
+    },
+  },
+};
 
 const PAPER_URL: &str = "https://fill.papermc.io/v3/projects/paper";
 
@@ -36,6 +41,7 @@ pub struct Paper {
 
 impl Software for Paper {
   const NAME: &str = "Paper";
+
   fn install(&mut self, mut pconf: ProjectConfig, pdir: &Path) -> Result<()> {
     self.get_self_versions(&pconf.mc_version)?;
 

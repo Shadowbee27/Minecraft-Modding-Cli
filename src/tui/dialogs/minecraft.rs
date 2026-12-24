@@ -1,12 +1,17 @@
+use std::process::exit;
+
 use color_eyre::Result;
 use colorful::{Color, Colorful};
 use inquire::InquireError;
 use rayon::prelude::*;
-use std::process::exit;
 
-use crate::software::{McVersion, ServerSoftware, SupportedVersion};
-use crate::tui::common::simple_prompt::{single_choice, single_choice_fallback};
-use crate::tui::dialogs::{EMPTY_TO_CANCEL, ESC_TO_CANCEL};
+use crate::{
+  software::{McVersion, ServerSoftware, SupportedVersion},
+  tui::{
+    common::simple_prompt::{single_choice, single_choice_fallback},
+    dialogs::{EMPTY_TO_CANCEL, ESC_TO_CANCEL},
+  },
+};
 
 #[derive(Debug, Clone)]
 enum McVersionQuestion {
@@ -51,7 +56,8 @@ impl McVersionQuestion {
 pub fn mc_version_select(software: &ServerSoftware) -> Result<McVersion> {
   let mut show_unstable = true;
   let mc_versions = ServerSoftware::get_supported_minecraft_versions(software)?;
-  let mut question = McVersionQuestion::from_supported_version(mc_versions.clone(), show_unstable);
+  let mut question =
+    McVersionQuestion::from_supported_version(mc_versions.clone(), show_unstable);
   loop {
     match single_choice(
       question,
@@ -62,7 +68,8 @@ pub fn mc_version_select(software: &ServerSoftware) -> Result<McVersion> {
         McVersionQuestion::Version(v) => return Ok(McVersion(v.version)),
         McVersionQuestion::ShowUnstable(_) => {
           show_unstable = !show_unstable;
-          question = McVersionQuestion::from_supported_version(mc_versions.clone(), show_unstable);
+          question =
+            McVersionQuestion::from_supported_version(mc_versions.clone(), show_unstable);
         }
       },
       Err(e) => match e {

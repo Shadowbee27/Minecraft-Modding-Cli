@@ -1,26 +1,31 @@
+use std::{
+  path::{Path, PathBuf},
+  process::exit,
+};
+
 use color_eyre::Result;
 use colorful::{Color, Colorful};
 use rayon::prelude::*;
-use reqwest::Client as AClient;
-use reqwest::blocking::Client as BClient;
+use reqwest::{Client as AClient, blocking::Client as BClient};
 use semver::Version;
 use serde::{Deserialize, Serialize};
-use std::path::Path;
-use std::path::PathBuf;
-use std::process::exit;
 use tokio::runtime::Runtime;
 
-use super::Software;
-use super::SupportedVersion;
-use crate::debug;
-use crate::software::McVersion;
-use crate::software::ServerSoftware;
-use crate::tui::common::simple_prompt::yes_no_prompt;
-use crate::tui::dialogs::flavor;
-use crate::tui::dialogs::minecraft::mc_version_select;
-use crate::tui::dialogs::update::WhatToUpdate;
-use crate::tui::dialogs::update::what_to_update;
-use crate::{common::reqwest::download::download_file, config::project_conf::ProjectConfig};
+use super::{Software, SupportedVersion};
+use crate::{
+  common::reqwest::download::download_file,
+  config::project_conf::ProjectConfig,
+  debug,
+  software::{McVersion, ServerSoftware},
+  tui::{
+    common::simple_prompt::yes_no_prompt,
+    dialogs::{
+      flavor,
+      minecraft::mc_version_select,
+      update::{WhatToUpdate, what_to_update},
+    },
+  },
+};
 
 const FABRIC_URL: &str = "https://meta.fabricmc.net/v2/versions";
 const FABRIC_DOWNLOAD_URL: &str = "/loader/";
@@ -74,6 +79,7 @@ impl Default for Fabric {
 
 impl Software for Fabric {
   const NAME: &str = "Fabric";
+
   fn install(&mut self, mut pconf: ProjectConfig, pdir: &Path) -> Result<()> {
     self.get_self_versions(&pconf.mc_version)?;
 

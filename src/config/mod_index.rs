@@ -1,11 +1,11 @@
-use color_eyre::Result;
-use color_eyre::eyre::Ok;
-use semver::Version;
-use serde::{Deserialize, Serialize};
 use std::{
   fs::{self, create_dir_all, exists},
   path::PathBuf,
 };
+
+use color_eyre::{Result, eyre::Ok};
+use semver::Version;
+use serde::{Deserialize, Serialize};
 
 use crate::mod_source::{modrinth::structs::Deps, shared::LatestVersionRequestBody};
 
@@ -52,7 +52,9 @@ impl ReleaseType {
   }
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, Default, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(
+  Debug, Clone, Copy, Serialize, Deserialize, Default, PartialEq, Eq, PartialOrd, Ord,
+)]
 pub enum ModSource {
   MODRINTH,
   // CURSEFORGE,

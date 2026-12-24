@@ -1,24 +1,30 @@
+use std::{
+  path::{Path, PathBuf},
+  process::exit,
+};
+
 use color_eyre::Result;
 use colorful::{Color, Colorful};
 use rayon::prelude::*;
-use reqwest::Client as AClient;
-use reqwest::blocking::Client as BClient;
+use reqwest::{Client as AClient, blocking::Client as BClient};
 use semver::Version;
 use serde::{Deserialize, Serialize};
-use std::path::Path;
-use std::path::PathBuf;
-use std::process::exit;
 use tokio::runtime::Runtime;
 
-use super::Software;
-use super::SupportedVersion;
-use crate::software::ServerSoftware;
-use crate::tui::common::simple_prompt::yes_no_prompt;
-use crate::tui::dialogs::flavor;
-use crate::tui::dialogs::minecraft::mc_version_select;
-use crate::tui::dialogs::update::WhatToUpdate;
-use crate::tui::dialogs::update::what_to_update;
-use crate::{common::reqwest::download::download_file, config::project_conf::ProjectConfig};
+use super::{Software, SupportedVersion};
+use crate::{
+  common::reqwest::download::download_file,
+  config::project_conf::ProjectConfig,
+  software::ServerSoftware,
+  tui::{
+    common::simple_prompt::yes_no_prompt,
+    dialogs::{
+      flavor,
+      minecraft::mc_version_select,
+      update::{WhatToUpdate, what_to_update},
+    },
+  },
+};
 
 const LEGACY_FABRIC_URL: &str = "https://meta.legacyfabric.net/v2/versions";
 const LEGACY_FABRIC_DOWNLOAD_URL: &str = "/loader/";
@@ -72,6 +78,7 @@ impl Default for LegacyFabric {
 
 impl Software for LegacyFabric {
   const NAME: &str = "Legacy Farbic";
+
   fn install(&mut self, mut pconf: ProjectConfig, pdir: &Path) -> Result<()> {
     self.get_self_versions(&pconf.mc_version)?;
     let client = AClient::new();

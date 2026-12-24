@@ -1,24 +1,26 @@
-use color_eyre::Result;
-use color_eyre::eyre::Context;
+use std::path::{Path, PathBuf};
+
+use color_eyre::{Result, eyre::Context};
 use rayon::prelude::*;
-use reqwest::Client as AClient;
-use reqwest::blocking::Client as BClient;
+use reqwest::{Client as AClient, blocking::Client as BClient};
 use semver::Version;
 use serde::{Deserialize, Serialize};
-use std::path::Path;
-use std::path::PathBuf;
 use tokio::runtime::Runtime;
 
-use super::ServerSoftware;
-use super::Software;
-use super::SupportedVersion;
-use crate::software::McVersion;
-use crate::tui::common::simple_prompt::yes_no_prompt;
-use crate::tui::dialogs::flavor;
-use crate::tui::dialogs::minecraft::mc_version_select;
-use crate::tui::dialogs::update::WhatToUpdate;
-use crate::tui::dialogs::update::what_to_update;
-use crate::{common::reqwest::download::download_file, config::project_conf::ProjectConfig};
+use super::{ServerSoftware, Software, SupportedVersion};
+use crate::{
+  common::reqwest::download::download_file,
+  config::project_conf::ProjectConfig,
+  software::McVersion,
+  tui::{
+    common::simple_prompt::yes_no_prompt,
+    dialogs::{
+      flavor,
+      minecraft::mc_version_select,
+      update::{WhatToUpdate, what_to_update},
+    },
+  },
+};
 
 const BABRIC_URL: &str = "https://meta.babric.glass-launcher.net/v2/versions";
 const BABRIC_DOWNLOAD_URL: &str = "/loader/";
@@ -72,6 +74,7 @@ impl Default for Babric {
 
 impl Software for Babric {
   const NAME: &str = "Barbric";
+
   fn install(&mut self, mut pconf: ProjectConfig, pdir: &Path) -> Result<()> {
     let client = AClient::new();
     self.get_self_versions(&pconf.mc_version)?;

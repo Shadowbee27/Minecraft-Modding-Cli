@@ -2,10 +2,13 @@
  * The code is somewhat copied from https://github.com/PrismLauncher/PrismLauncher/blob/release-11.x/launcher/java/JavaUtils.cpp
  */
 
+use std::{
+  env,
+  fs::exists,
+  path::{Path, PathBuf},
+};
+
 use color_eyre::Result;
-use std::env;
-use std::fs::exists;
-use std::path::{Path, PathBuf};
 use walkdir::WalkDir;
 
 use crate::common::java_manager::java_paths::FILTERS::AOSC;
@@ -171,7 +174,9 @@ impl FILTERS {
         AOSC => existing_paths.append(&mut FILTERS::aosc(&java_path.path)?),
         FILTERS::SDKMAN => existing_paths.append(&mut FILTERS::sdkman(&java_path.path)?),
         FILTERS::ASDF => existing_paths.append(&mut FILTERS::asdf(&java_path.path)?),
-        FILTERS::STANDARD => existing_paths.append(&mut FILTERS::standard(&java_path.path)?),
+        FILTERS::STANDARD => {
+          existing_paths.append(&mut FILTERS::standard(&java_path.path)?)
+        }
       },
 
       #[cfg(target_os = "windows")]

@@ -30,7 +30,9 @@ pub async fn get_latest_version(
     StatusCode::NOT_FOUND => {
       return Ok(None);
     }
-    StatusCode::OK => return Ok(Some(from_str::<UpdateRequest>(&response.text().await?)?)),
+    StatusCode::OK => {
+      return Ok(Some(from_str::<UpdateRequest>(&response.text().await?)?));
+    }
     _ => unreachable!(),
   }
 }
@@ -40,9 +42,8 @@ mod tests {
   use reqwest::Client;
   use tokio::runtime::Runtime;
 
-  use crate::config::mod_index::ReleaseType;
-
   use super::*;
+  use crate::config::mod_index::ReleaseType;
 
   #[test]
   fn get_latest_version_test() {
