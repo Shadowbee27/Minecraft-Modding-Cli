@@ -1,4 +1,4 @@
-use color_eyre::eyre::Result;
+use color_eyre::eyre::{Context, Result, eyre};
 use reqwest::Client;
 
 use crate::mod_source::modrinth::structs::ModrinthVersionInfo;
@@ -10,12 +10,13 @@ pub async fn modrinth_get_version_info(
   client: &Client,
 ) -> Result<ModrinthVersionInfo> {
   Ok(
-    client
-      .get(format!("{}/{}", API_URL, id))
-      .send()
-      .await?
-      .json::<ModrinthVersionInfo>()
-      .await?,
+    match client.get(format!("{}/{}", API_URL, id)).send().await {
+      Ok(v) => v,
+      Err(e) => return Err(eyre!("Request to Modrinth-Api failed: {}", e.to_string())),
+    }
+    .json::<ModrinthVersionInfo>()
+    .await
+    .wrap_err("Failed to prase JSON. REPORT THIS TO THE DEVELOPER!")?,
   )
 }
 

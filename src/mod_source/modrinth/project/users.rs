@@ -1,4 +1,4 @@
-use color_eyre::eyre::Result;
+use color_eyre::eyre::{Context, Result, eyre};
 use reqwest::Client;
 
 use crate::mod_source::modrinth::structs::UserInfo;
@@ -6,12 +6,13 @@ use crate::mod_source::modrinth::structs::UserInfo;
 const API_URL: &str = "https://api.modrinth.com/v2/user";
 pub async fn modrinth_get_user(id: &str, client: &Client) -> Result<UserInfo> {
   Ok(
-    client
-      .get(format!("{}/{}", API_URL, id))
-      .send()
-      .await?
-      .json::<UserInfo>()
-      .await?,
+    match client.get(format!("{}/{}", API_URL, id)).send().await {
+      Ok(resp) => resp,
+      Err(e) => return Err(eyre!("Request to Modrinth-Api failed: {}", e.to_string())),
+    }
+    .json::<UserInfo>()
+    .await
+    .wrap_err("Failed to prase JSON. REPORT THIS TO THE DEVELOPER")?,
   )
 }
 

@@ -13,14 +13,18 @@ pub async fn get_latest_version(
   client: Client,
   release_channel: Vec<ReleaseType>,
 ) -> Result<Option<UpdateRequest>> {
-  let response = client
+  let response = match client
     .post(format!(
       "https://api.modrinth.com/v2/version_file/{}/update?algorithm=sha512",
       &mod_meta.hash
     ))
     .json(&mod_meta.to_request_parmemeters(release_channel))
     .send()
-    .await?;
+    .await
+  {
+    Ok(v) => v,
+    Err(e) => return Err(eyre!("Request to Modrinth-Api failed: {}", e.to_string())),
+  };
   match response.status() {
     StatusCode::BAD_REQUEST => {
       return Err(eyre!(

@@ -1,6 +1,6 @@
 use std::fmt;
 
-use color_eyre::Result;
+use color_eyre::eyre::{Context, Result, eyre};
 use reqwest::{StatusCode, blocking::Client};
 
 use super::super::structs::VersionFile;
@@ -19,10 +19,15 @@ pub fn get_version_from_hash<T: fmt::Display>(
     "{}{}{}{}",
     MODRINTH_API_URL, API_EXT, hash, "?algorithm=sha512"
   );
-  let resp = Client::new().get(url).send()?;
+  let resp = match Client::new().get(url).send() {
+    Ok(resp) => resp,
+    Err(e) => return Err(eyre!("Request to Modrinth-Api failed: {}", e.to_string())),
+  };
 
   if resp.status() == StatusCode::OK {
-    let resp_json = resp.json::<VersionFile>()?;
+    let resp_json = resp
+      .json::<VersionFile>()
+      .wrap_err("Failed to prase JSON. REPORT THIS TO THE DEVELOPER")?;
     mod_meta.loaders = resp_json.loaders;
     mod_meta.mc_versions = resp_json.game_versions;
     mod_meta.project_id = resp_json.project_id;

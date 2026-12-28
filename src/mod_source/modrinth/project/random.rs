@@ -1,24 +1,26 @@
-use color_eyre::eyre::Result;
+use color_eyre::eyre::{Context, Result, eyre};
 use reqwest::Client;
-use serde_json::from_str;
 
-use crate::{debug, mod_source::modrinth::structs::Project};
+use crate::mod_source::modrinth::structs::Project;
 
 const API_URL: &str = "https://api.modrinth.com/v2/projects_random";
 pub async fn modrinth_get_random_projects(
   count: u64,
   client: &Client,
 ) -> Result<Vec<Project>> {
-  let resp = client
-    .get(format!("{}?count={}", API_URL, count))
-    .send()
-    .await?
-    .text()
-    .await?;
-
-  debug!(&resp);
-
-  Ok(from_str::<Vec<Project>>(&resp)?)
+  Ok(
+    match client
+      .get(format!("{}?count={}", API_URL, count))
+      .send()
+      .await
+    {
+      Ok(v) => v,
+      Err(e) => return Err(eyre!("Request to Modrinth-Api failed: {}", e.to_string())),
+    }
+    .json::<Vec<Project>>()
+    .await
+    .wrap_err("Failed to prase JSON. REPORT THIS TO THE DEVELOPER")?,
+  )
 }
 
 #[cfg(test)]
