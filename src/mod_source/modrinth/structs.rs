@@ -1,11 +1,12 @@
 use serde::{Deserialize, Serialize};
 
 use crate::{
+  config::mod_index::ReleaseType,
   mod_source::{modrinth::tags::ModrinthAdvancedExclusions, shared::License},
   software::McVersion,
 };
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Deserialize, Serialize)]
 pub struct VersionFile {
   pub game_versions: Vec<String>,
   pub loaders: Vec<String>,
@@ -17,7 +18,7 @@ pub struct VersionFile {
   pub dependencies: Vec<Deps>,
 }
 
-#[derive(Debug, Clone, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Deserialize, Serialize)]
 pub struct Deps {
   pub version_id: Option<String>,
   pub project_id: Option<String>,
@@ -25,7 +26,9 @@ pub struct Deps {
   pub dependency_type: DepsType,
 }
 
-#[derive(Debug, Clone, Copy, Deserialize, Serialize, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(
+  Debug, Clone, Copy, Deserialize, Serialize, PartialEq, Eq, PartialOrd, Ord, Hash,
+)]
 pub enum DepsType {
   #[serde(rename(deserialize = "required", serialize = "required"))]
   Required,
@@ -300,3 +303,87 @@ pub enum AllProjectTypes {
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Deserialize, Serialize)]
 pub struct Facets {}
+
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Deserialize, Serialize)]
+pub struct ModrinthVersionInfo {
+  pub name: String,
+  pub version_number: String,
+  pub changelog: Option<String>,
+  pub dependencies: Vec<Deps>,
+  pub game_versions: Vec<String>,
+  pub version_type: ReleaseType,
+  pub loaders: Vec<String>,
+  pub featured: bool,
+  pub status: VersionStatus,
+  pub requested_status: Option<RequestedStatus>,
+  pub id: String,
+  pub project_id: String,
+  pub author_id: String,
+  pub date_published: String,
+  pub downloads: u64,
+  pub changelog_url: Option<String>,
+  pub environment: ModrinthEnvironment,
+  pub files: Vec<VersionInfoFile>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Deserialize, Serialize)]
+pub enum RequestedStatus {
+  #[serde(rename(deserialize = "listed", serialize = "listed"))]
+  Listed,
+  #[serde(rename(deserialize = "archived", serialize = "archived"))]
+  Archived,
+  #[serde(rename(deserialize = "draft", serialize = "draft"))]
+  Draft,
+  #[serde(rename(deserialize = "unlisted", serialize = "unlisted"))]
+  Unlisted,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Deserialize, Serialize)]
+pub enum VersionStatus {
+  #[serde(rename(deserialize = "listed", serialize = "listed"))]
+  Listed,
+  #[serde(rename(deserialize = "archived", serialize = "archived"))]
+  Archived,
+  #[serde(rename(deserialize = "draft", serialize = "draft"))]
+  Draft,
+  #[serde(rename(deserialize = "unlisted", serialize = "unlisted"))]
+  Unlisted,
+  #[serde(rename(deserialize = "scheduled", serialize = "scheduled"))]
+  Scheduled,
+  #[serde(rename(deserialize = "unknown", serialize = "unknown"))]
+  Unknown,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Deserialize, Serialize)]
+pub struct VersionInfoFile {
+  pub hashes: Hashes,
+  pub url: String,
+  pub filename: String,
+  pub primary: bool,
+  pub file_type: Option<ModrinthFileType>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Deserialize, Serialize)]
+pub struct Hashes {
+  sha1: String,
+  sha512: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Deserialize, Serialize)]
+pub enum ModrinthFileType {
+  #[serde(rename(
+    deserialize = "optional-resource-pack",
+    serialize = "optional-resource-pack"
+  ))]
+  OptionalResourcePack,
+  #[serde(rename(deserialize = "sources-jar", serialize = "sources-jar"))]
+  SourcesJar,
+  #[serde(rename(deserialize = "dev-jar", serialize = "dev-jar"))]
+  DevJar,
+  #[serde(rename(deserialize = "javadoc-jar", serialize = "javadoc-jar"))]
+  JavadocJar,
+  #[serde(rename(deserialize = "unknown", serialize = "unknown"))]
+  Unknown,
+  #[serde(rename(deserialize = "signature", serialize = "signature"))]
+  Signature,
+}
