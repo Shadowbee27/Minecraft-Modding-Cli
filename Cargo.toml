@@ -29,7 +29,7 @@ reqwest = { version = "0.13.5", features = ["blocking", "stream", "json"] }
 semver = { version = "1.0.28", features = ["serde"] }
 serde = { version = "1.0.230", features = [ "derive" ] }
 strum = "0.28.0"
-tokio = { version = "1.55.0", features = ["full"] }
+tokio = { version = "1.55.1", features = ["full"] }
 toml = "1.2.3"
 walkdir = "3.1.1"
 sha2 = "0.11.3"
