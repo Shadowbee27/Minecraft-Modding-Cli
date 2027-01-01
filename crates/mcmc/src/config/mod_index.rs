@@ -4,10 +4,11 @@ use std::{
 };
 
 use color_eyre::{Result, eyre::Ok};
+use modrinth_api::types::VersionVersionType;
 use semver::Version;
 use serde::{Deserialize, Serialize};
 
-use crate::mod_source::{modrinth::structs::Deps, shared::LatestVersionRequestBody};
+use crate::mod_source::shared::{Deps, LatestVersionRequestBody};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ModsIndex {
@@ -41,6 +42,16 @@ pub enum ReleaseType {
   ALPHA,
 }
 
+impl From<VersionVersionType> for ReleaseType {
+  fn from(value: VersionVersionType) -> Self {
+    match value {
+      VersionVersionType::Release => ReleaseType::RELEASE,
+      VersionVersionType::Beta => ReleaseType::BETA,
+      VersionVersionType::Alpha => ReleaseType::ALPHA,
+    }
+  }
+}
+
 impl ReleaseType {
   /// Creates a vec of all applying Release Channels (ALPHA -> ALPHA, Beta, Release)
   pub fn to_vec(self) -> Vec<ReleaseType> {
@@ -63,6 +74,22 @@ pub enum ModSource {
 }
 
 impl ModMeta {
+  pub fn from_modrinth_api_version(
+    response: modrinth_api::types::Version,
+    hash: String,
+  ) -> ModMeta {
+    ModMeta {
+      version_id: response.id,
+      source: ModSource::MODRINTH,
+      hash,
+      project_id: response.project_id,
+      loaders: response.loaders,
+      mc_versions: response.game_versions,
+      deps: response.dependencies.iter().map(|dep| dep.into()).collect(),
+      release_type: Some(response.version_type.into()),
+    }
+  }
+
   pub fn to_request_parmemeters(
     self,
     release_channel: Vec<ReleaseType>,

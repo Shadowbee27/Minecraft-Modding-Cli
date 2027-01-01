@@ -2,7 +2,10 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
   config::mod_index::ReleaseType,
-  mod_source::{modrinth::tags::ModrinthAdvancedExclusions, shared::License},
+  mod_source::{
+    modrinth::tags::ModrinthAdvancedExclusions,
+    shared::{Deps, License},
+  },
   software::McVersion,
 };
 
@@ -16,28 +19,6 @@ pub struct VersionFile {
 
   pub project_id: String,
   pub dependencies: Vec<Deps>,
-}
-
-#[derive(Clone, Debug, PartialEq, Eq, Hash, Deserialize, Serialize)]
-pub struct Deps {
-  pub version_id: Option<String>,
-  pub project_id: Option<String>,
-  pub file_name: Option<String>,
-  pub dependency_type: DepsType,
-}
-
-#[derive(
-  Debug, Clone, Copy, Deserialize, Serialize, PartialEq, Eq, PartialOrd, Ord, Hash,
-)]
-pub enum DepsType {
-  #[serde(rename(deserialize = "required", serialize = "required"))]
-  Required,
-  #[serde(rename(deserialize = "optional", serialize = "optional"))]
-  Optional,
-  #[serde(rename(deserialize = "incompatible", serialize = "incompatible"))]
-  Incompatible,
-  #[serde(rename(deserialize = "embedded", serialize = "embedded"))]
-  Embedded,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Deserialize, Serialize)]

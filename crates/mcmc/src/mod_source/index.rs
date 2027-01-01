@@ -5,13 +5,15 @@ use std::{
 };
 
 use color_eyre::Result;
+use modrinth_api::{Client, types::GetLatestVersionFromHashAlgorithm};
 use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
 use sha2::{Digest, Sha512};
+use tokio::runtime::Runtime;
 
 use crate::{
   config::mod_index::{ModMeta, ModsIndex},
   debug,
-  mod_source::{ModSource, modrinth::version::hash::get_version_from_hash},
+  mod_source::ModSource,
   tui::dialogs::mod_source::preferred_mod_source,
 };
 
@@ -37,6 +39,9 @@ pub fn index_mods(index: &mut ModsIndex) -> Result<()> {
 
   let time = Instant::now();
 
+  let client = Client::new("v2/version_file/").unwrap();
+  let rt = Runtime::new().unwrap();
+
   let mod_meta_vec: Vec<ModMeta> = jars
     .par_iter()
     .map(|j| {
@@ -45,7 +50,14 @@ pub fn index_mods(index: &mut ModsIndex) -> Result<()> {
       mod_meta.hash = get_sha256(path).unwrap();
 
       if mod_source == ModSource::MODRINTH {
-        get_version_from_hash(mod_meta.hash.clone(), &mut mod_meta).unwrap();
+        rt.block_on(
+          client
+            .get_latest_version_from_hash()
+            .algorithm(GetLatestVersionFromHashAlgorithm::Sha512)
+            .hash(mod_meta.hash.clone())
+            .send(),
+        )
+        .unwrap();
       }
 
       mod_meta
@@ -89,7 +101,7 @@ mod tests {
   #[test]
   fn test_hash() {
     assert_eq!(
-      get_sha256("./LICENSE").unwrap(),
+      get_sha256("../../LICENSE").unwrap(),
       "2a2ed9c46fe8a905f4698e463c69dadfff277a54cd6befa0d485b47754d5910f2d6f305495df331513c9fe83ced67ce3f72c6563612c30fae46f5f9b4f8efb57"
     );
   }

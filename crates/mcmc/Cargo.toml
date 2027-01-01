@@ -1,0 +1,41 @@
+[package]
+name = "mcmc"
+version = "0.1.0"
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description.workspace = true
+readme.workspace = true
+edition.workspace = true
+
+[dependencies]
+modrinth-api.workspace = true
+
+clap.workspace = true
+color-eyre.workspace = true
+colorful.workspace = true
+# error-chain.workspace = true
+futures-util.workspace = true
+# futures.workspace = true
+indicatif.workspace = true
+inquire.workspace = true
+# inquire-derive.workspace = true
+quick-xml.workspace = true
+ratatui.workspace = true
+rayon.workspace = true
+regex.workspace = true
+reqwest.workspace = true
+semver.workspace = true
+serde.workspace = true
+strum.workspace = true
+tokio.workspace = true
+toml.workspace = true
+walkdir.workspace = true
+sha2.workspace = true
+hex.workspace = true
+serde_json.workspace = true
+date-rs.workspace = true
+dirs.workspace = true
+crossterm.workspace = true
+clap_complete.workspace = true
+better-panic.workspace = true

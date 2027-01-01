@@ -1,17 +1,30 @@
-[package]
-name = "mcmc"
+[registry]
+global-min-publish-age = "1 day"
+
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+
+[workspace.package]
 authors = ["Shadowbee"]
 license = "AGPL-3.0-only"
 repository = "https://codeberg.org/shadowbee/Minecraft-Mod-Cli"
 description = "A clitool to manage minecraft mods for servers"
 readme = "README.md"
-version = "0.1.0"
 edition = "2024"
 
-[registry]
-global-min-publish-age = "1 day"
+[profile.release]
+opt-level = 3            # Use slightly better optimizations.
+debug-assertions = false
+strip = "debuginfo"
+debug = "limited"
+lto = "thin"
+codegen-units = 1
 
-[dependencies]
+[workspace.dependencies]
+modrinth-api = {path = "crates/modrinth-api"}
+
 clap = { version = "4.6.10", features = ["derive"] }
 color-eyre = "0.6.5"
 colorful = "0.3.2"
@@ -25,7 +38,7 @@ quick-xml = { version = "0.43.0", features = ["serialize"] }
 ratatui = { version = "0.30.2", features = ["crossterm"] }
 rayon = "1.12.0"
 regex = "1.13.2"
-reqwest = { version = "0.13.5", features = ["blocking", "stream", "json"] }
+reqwest = { version = "0.13.6", features = ["blocking", "stream", "json"] }
 semver = { version = "1.0.28", features = ["serde"] }
 serde = { version = "1.0.230", features = [ "derive" ] }
 strum = "0.28.0"
@@ -34,18 +47,15 @@ toml = "1.2.3"
 walkdir = "3.1.1"
 sha2 = "0.11.3"
 hex = "0.4.3"
-serde_json = "1.0.157"
+serde_json = "1.0.158"
 date-rs = "1.6.2"
 dirs = "7.0.0"
 crossterm = "0.29.0"
 clap_complete = "4.6.12"
 better-panic = "0.3.0"
 
-[target.'cfg(windows)'.dependencies]
-windows-registry = "0.101.0"
+[workspace.build.dependencies]
+reqwest = { version = "0.13.6", features = ["blocking", "stream", "json"] }
 
-[profile.release]
-opt-level = 3            # Use slightly better optimizations.
-debug-assertions = false
-strip = "debuginfo"
-debug = false
+[workspace.target.'cfg(windows)'.dependencies]
+windows-registry = "0.101.0"
