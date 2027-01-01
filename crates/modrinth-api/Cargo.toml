@@ -13,14 +13,13 @@ build = "build.rs"
 reqwest.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-progenitor-client = "0.17.1"
+progenitor-client.workspace = true
 
 [build-dependencies]
-reqwest.workspace = true
-serde_yaml_ng = "0.10.0"
-prettyplease = "0.3"
-progenitor = "0.17.1"
-syn = "3.0"
+serde_yaml_ng.workspace = true
+prettyplease.workspace = true
+progenitor.workspace = true
+syn.workspace = true
 
 [lib]
 doctest = false

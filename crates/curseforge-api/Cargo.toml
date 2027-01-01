@@ -1,0 +1,26 @@
+[package]
+name = "curseforge-api"
+version = "1.0.0"
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description.workspace = true
+readme.workspace = true
+edition.workspace = true
+build = "build.rs"
+
+[dependencies]
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+progenitor-client.workspace = true
+chrono.workspace = true
+
+[build-dependencies]
+serde_yaml_ng.workspace = true
+prettyplease.workspace = true
+progenitor.workspace = true
+syn.workspace = true
+
+[lib]
+doctest = false

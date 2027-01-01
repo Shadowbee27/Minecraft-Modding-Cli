@@ -10,6 +10,7 @@ edition.workspace = true
 
 [dependencies]
 modrinth-api.workspace = true
+curseforge-api.workspace = true
 
 clap.workspace = true
 color-eyre.workspace = true
